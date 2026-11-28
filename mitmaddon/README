@@ -1,0 +1,29 @@
+mitmaddon
+---------
+
+Convert native mitmproxy captures to reconnoisseur schema-version-1 JSONL for
+importing into reconnect [1][2].
+
+Requires mitmdump with its bundled publicsuffix2 package.  No separate Python
+environment or pip installation is required.
+
+    mitmdump -q -nr capture.mitm -s mitmaddon.py > capture.jsonl
+
+Use a normal offline configuration without replay or other traffic-modifying
+addons.  Do not use this addon for live capture.  -n disables the proxy
+listener, -r reads a saved capture, -q suppresses normal flow output, and -s
+loads the addon.  Check the command's exit status and stderr before importing.
+Read or addon errors may leave partial output.  To investigate errors, rerun
+without -q and redirect stdout to a disposable file.
+
+One record per HTTP request flow with a recognized registrable domain, including
+flows with no response.  Repeated URLs are retained. The request timestamp is
+used as observed_at.  Response status and Content-Type are included when
+present.  Methods are omitted because the shared evidence schema has no method
+field.  Non-HTTP flows are ignored.  Invalid URLs, IP addresses, unknown
+suffixes and public-suffix-only hostnames are skipped.  Emitted and invalid HTTP
+counts go to stderr.  Query strings are preserved and may contain sensitive
+information.
+
+[1] https://github.com/fehawen/reconnoisseur
+[2] https://github.com/fehawen/reconnect
