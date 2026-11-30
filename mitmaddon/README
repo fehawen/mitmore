@@ -17,10 +17,9 @@ Read or addon errors may leave partial output.  To investigate errors, rerun
 without -q and redirect stdout to a disposable file.
 
 One record per HTTP request flow with a recognized registrable domain, including
-flows with no response.  Repeated URLs are retained. The request timestamp is
-used as observed_at.  Response status and Content-Type are included when
-present.  Methods are omitted because the shared evidence schema has no method
-field.  Non-HTTP flows are ignored.  Invalid URLs, IP addresses, unknown
+flows with no response.  Repeated URLs are retained. Request method is included,
+timestamp is used as observed_at.  Response status and Content-Type are included
+when present.  Non-HTTP flows are ignored.  Invalid URLs, IP addresses, unknown
 suffixes and public-suffix-only hostnames are skipped.  Emitted and invalid HTTP
 counts go to stderr.  Query strings are preserved and may contain sensitive
 information.

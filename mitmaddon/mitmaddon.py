@@ -47,7 +47,11 @@ def record(flow):
     if not domain or domain == get_tld(host, strict=True):
         raise ValueError('no registrable domain')
     timestamp = datetime.fromtimestamp(flow.request.timestamp_start, timezone.utc)
-    evidence = {'source': 'mitmproxy', 'observed_at': timestamp.isoformat().replace('+00:00', 'Z')}
+    evidence = {
+        'source': 'mitmproxy',
+        'observed_at': timestamp.isoformat().replace('+00:00', 'Z'),
+        'method': flow.request.method,
+    }
     if flow.response is not None:
         evidence['status_code'] = flow.response.status_code
         content_type = flow.response.headers.get('content-type')
