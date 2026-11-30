@@ -51,8 +51,10 @@ def record(flow):
         'source': 'mitmproxy',
         'observed_at': timestamp.isoformat().replace('+00:00', 'Z'),
         'method': flow.request.method,
+        'request_headers': list(flow.request.headers.items(multi=True)),
     }
     if flow.response is not None:
+        evidence['response_headers'] = list(flow.response.headers.items(multi=True))
         evidence['status_code'] = flow.response.status_code
         content_type = flow.response.headers.get('content-type')
         if content_type:

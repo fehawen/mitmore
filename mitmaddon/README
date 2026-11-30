@@ -17,12 +17,14 @@ Read or addon errors may leave partial output.  To investigate errors, rerun
 without -q and redirect stdout to a disposable file.
 
 One record per HTTP request flow with a recognized registrable domain, including
-flows with no response.  Repeated URLs are retained. Request method is included,
-timestamp is used as observed_at.  Response status and Content-Type are included
-when present.  Non-HTTP flows are ignored.  Invalid URLs, IP addresses, unknown
-suffixes and public-suffix-only hostnames are skipped.  Emitted and invalid HTTP
-counts go to stderr.  Query strings are preserved and may contain sensitive
-information.
+flows with no response.  Repeated URLs are retained. Timestamp is used as
+observed_at.  Evidence includes the HTTP method and request_headers, plus
+response_headers when a response is available.  Headers are ordered arrays of
+[name, value] pairs and retain duplicates.  Response status and Content-Type are
+included when present.  Non-HTTP flows are ignored.  Invalid URLs, IP addresses,
+unknown suffixes and public-suffix-only hostnames are skipped.  Emitted and
+invalid HTTP counts go to stderr.  Query strings and headers are preserved and
+may contain sensitive information.
 
 [1] https://github.com/fehawen/reconnoisseur
 [2] https://github.com/fehawen/reconnect
